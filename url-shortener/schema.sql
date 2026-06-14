@@ -1,0 +1,12 @@
+-- D1 Database Schema for URL Shortener
+DROP TABLE IF EXISTS links;
+
+CREATE TABLE IF NOT EXISTS links (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug TEXT UNIQUE NOT NULL,
+  original_url TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  clicks INTEGER DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_slug ON links(slug);

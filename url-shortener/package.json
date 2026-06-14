@@ -1,0 +1,23 @@
+{
+  "name": "url-shortener",
+  "version": "1.0.0",
+  "description": "URL Shortener powered by Cloudflare Workers + D1",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create url-shortener-db",
+    "db:init": "wrangler d1 execute url-shortener-db --file=schema.sql",
+    "db:list": "wrangler d1 execute url-shortener-db --command='SELECT * FROM links ORDER BY created_at DESC LIMIT 10'"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "d1",
+    "url-shortener"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260613.1"
+  }
+}

@@ -1,0 +1,21 @@
+name = "url-shortener"
+main = "src/index.ts"
+compatibility_date = "2026-06-14"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database binding — run `wrangler d1 create url-shortener-db` first,
+# then paste the generated database_id here
+[[d1_databases]]
+binding = "DB"
+database_name = "url-shortener-db"
+database_id = "your-database-id-here"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "your-kv-id-here"
+
+[observability]
+enabled = true
+
+[site]
+bucket = "./public"
